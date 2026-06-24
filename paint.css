@@ -1,0 +1,208 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+overflow:hidden;
+
+/* DEGRADÊ ATUALIZADO: Exatamente igual à imagem que você mandou */
+background: 
+linear-gradient(
+180deg,
+#1d1445 0%,    /* Azul escuro profundo no topo */
+#4a148c 20%,   /* Transição para o Roxo */
+#7b1fa2 40%,   /* Roxo predominante */
+#e91e63 70%,   /* Rosa vibrante e marcante */
+#ff5722 88%,   /* Laranja do pôr do sol */
+#ffb74d 100%   /* Amarelo suave na base */
+);
+
+font-family:Arial;
+
+}
+
+/* FUNDO */
+
+.estrela{
+
+position:fixed;
+
+inset:0;
+
+pointer-events:none;
+
+z-index:0;
+
+}
+
+/* TODAS AS ESTRELAS */
+
+.estrela span{
+
+position:absolute;
+
+font-size:34px;
+
+color:rgba(255,255,255,.3);
+
+animation:
+flutuar 6s infinite ease-in-out;
+
+}
+
+/* ESPALHAR */
+
+.estrela span:nth-child(1){top:10%;left:10%;}
+.estrela span:nth-child(2){top:25%;left:80%;}
+.estrela span:nth-child(3){top:60%;left:15%;}
+.estrela span:nth-child(4){top:75%;left:70%;}
+.estrela span:nth-child(5){top:40%;left:55%;}
+.estrela span:nth-child(6){top:15%;left:45%;}
+.estrela span:nth-child(7){top:85%;left:20%;}
+.estrela span:nth-child(8){top:55%;left:90%;}
+.estrela span:nth-child(9){top:70%;left:40%;}
+.estrela span:nth-child(10){top:30%;left:25%;}
+.estrela span:nth-child(11){top:20%;left:65%;}
+.estrela span:nth-child(12){top:90%;left:80%;}
+.estrela span:nth-child(13){top:50%;left:5%;}
+.estrela span:nth-child(14){top:35%;left:92%;}
+.estrela span:nth-child(15){top:8%;left:30%;}
+.estrela span:nth-child(16){top:80%;left:55%;}
+.estrela span:nth-child(17){top:65%;left:78%;}
+
+/* atrasos */
+
+.estrela span:nth-child(odd){
+animation-delay:2s;
+}
+
+.estrela span:nth-child(even){
+animation-delay:4s;
+}
+
+@keyframes flutuar{
+
+0%{
+transform:
+translateY(0);
+}
+
+50%{
+transform:
+translateY(-15px);
+}
+
+100%{
+transform:
+translateY(0);
+}
+
+}
+
+/* PAINT */
+
+.container{
+
+display:flex;
+
+gap:30px;
+
+align-items:center;
+
+position:relative;
+
+z-index:1;
+
+}
+
+/* CORREÇÃO AQUI: Garante que a área do canvas tenha tamanho fixo e fundo branco visível */
+.canvas-area{
+
+width:900px;
+
+height:620px;
+
+background: white !important; /* Força o fundo branco para não sumir */
+
+border-radius:15px;
+
+padding:15px;
+
+box-shadow:
+0 10px 30px rgba(0,0,0,.3);
+
+display: block;
+
+}
+
+/* CORREÇÃO AQUI: Força o canvas a herdar e preencher o espaço do container */
+canvas{
+
+display: block;
+
+width: 100%;
+
+height: 100%;
+
+background: white; 
+
+border-radius:10px;
+
+}
+
+.toolbar{
+
+display:flex;
+
+flex-direction:column;
+
+gap:14px;
+
+}
+
+.tool{
+
+width:70px;
+
+height:70px;
+
+border:none;
+
+background:white;
+
+border-radius:14px;
+
+cursor:pointer;
+
+box-shadow:
+0 4px 15px rgba(0,0,0,.2);
+
+}
+
+.tool.active{
+
+border:4px solid #7b1fa2;
+
+}
+
+.color input{
+
+width:100%;
+height:100%;
+
+border:none;
+
+cursor:pointer;
+
+}
